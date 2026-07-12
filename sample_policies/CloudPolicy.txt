@@ -1,0 +1,7 @@
+Cloud users should use multi-factor authentication.
+
+Passwords must not be changed every 90 days.
+
+Cloud storage must be encrypted.
+
+FTP is prohibited.

@@ -1,0 +1,7 @@
+All employees must use VPN while working remotely.
+
+TLS 1.0 should not be used.
+
+Firewalls must remain enabled.
+
+Telnet is prohibited.

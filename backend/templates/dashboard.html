@@ -1,0 +1,379 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-page">
+
+<div class="container">
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <h1>Enterprise Dashboard</h1>
+
+            <p>
+                Real-time AI analysis of enterprise security policies.
+            </p>
+
+        </div>
+
+        <a href="/upload" class="btn-primary">
+
+            <i class="fa-solid fa-upload"></i>
+
+            Upload More Policies
+
+        </a>
+
+    </div>
+
+    <!-- ================= KPI Cards ================= -->
+
+    <div class="kpi-grid">
+
+        <div class="kpi-card">
+
+            <i class="fa-solid fa-folder-open"></i>
+
+            <h2>{{ dashboard.total }}</h2>
+
+            <p>Policies</p>
+
+        </div>
+
+        <div class="kpi-card">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            <h2>{{ dashboard.conflicts }}</h2>
+
+            <p>Conflicts</p>
+
+        </div>
+
+        <div class="kpi-card">
+
+            <i class="fa-solid fa-copy"></i>
+
+            <h2>{{ dashboard.duplicates }}</h2>
+
+            <p>Duplicates</p>
+
+        </div>
+
+        <div class="kpi-card">
+
+            <i class="fa-solid fa-clock"></i>
+
+            <h2>{{ dashboard.stale }}</h2>
+
+            <p>Stale Policies</p>
+
+        </div>
+
+        <div class="kpi-card compliance">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <h2>{{ dashboard.score }}%</h2>
+
+            <p>Compliance Score</p>
+
+        </div>
+
+    </div>
+
+    <!-- ================= Charts ================= -->
+
+    <div class="chart-grid">
+
+        <div class="chart-card">
+
+            <h2>Policy Findings</h2>
+
+            <canvas id="summaryChart"></canvas>
+
+        </div>
+
+        <div class="chart-card">
+
+            <h2>Compliance Overview</h2>
+
+            <canvas id="complianceChart"></canvas>
+
+        </div>
+
+    </div>
+        <!-- ================= Conflicts ================= -->
+
+    <div class="dashboard-section">
+
+        <h2>
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            Policy Conflicts
+
+        </h2>
+
+        {% if conflicts %}
+
+        <table class="dashboard-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Policy 1</th>
+
+                    <th>Policy 2</th>
+
+                    <th>Reason</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in conflicts %}
+
+                <tr>
+
+                    <td>{{ item.policy1 }}</td>
+
+                    <td>{{ item.policy2 }}</td>
+
+                    <td>{{ item.reason }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p>No conflicts detected.</p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ================= Duplicate Policies ================= -->
+
+    <div class="dashboard-section">
+
+        <h2>
+
+            <i class="fa-solid fa-copy"></i>
+
+            Duplicate Policies
+
+        </h2>
+
+        {% if duplicates %}
+
+        <table class="dashboard-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Policy 1</th>
+
+                    <th>Policy 2</th>
+
+                    <th>Similarity</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in duplicates %}
+
+                <tr>
+
+                    <td>{{ item.policy1 }}</td>
+
+                    <td>{{ item.policy2 }}</td>
+
+                    <td>{{ item.score }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p>No duplicate policies found.</p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ================= Stale Policies ================= -->
+
+    <div class="dashboard-section">
+
+        <h2>
+
+            <i class="fa-solid fa-clock"></i>
+
+            Stale Policies
+
+        </h2>
+
+        {% if stale %}
+
+        <table class="dashboard-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Policy</th>
+
+                    <th>Reason</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in stale %}
+
+                <tr>
+
+                    <td>{{ item.policy }}</td>
+
+                    <td>{{ item.reason }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p>No stale policies detected.</p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ================= AI Suggestions ================= -->
+
+    <div class="dashboard-section">
+
+        <h2>
+
+            <i class="fa-solid fa-lightbulb"></i>
+
+            AI Recommendations
+
+        </h2>
+
+        <ul class="recommendation-list">
+
+            {% for suggestion in suggestions %}
+
+            <li>{{ suggestion }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+        <!-- ================= Impact Analysis ================= -->
+
+    <div class="dashboard-section">
+
+        <h2>
+
+            <i class="fa-solid fa-share-nodes"></i>
+
+            Impact Analysis
+
+        </h2>
+
+        <ul class="recommendation-list">
+
+            {% if impacts %}
+
+                {% for item in impacts %}
+
+                    <li>{{ item.message }}</li>
+
+                {% endfor %}
+
+            {% else %}
+
+                <li>No impact analysis available.</li>
+
+            {% endif %}
+
+        </ul>
+
+    </div>
+
+
+    <!-- ================= Download Report ================= -->
+
+    {% if pdf %}
+
+    <div class="download-section">
+
+        <a href="{{ url_for('download', filename=pdf) }}" class="btn-primary">
+
+            <i class="fa-solid fa-file-pdf"></i>
+
+            Download Audit Report
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<div id="dashboard-data"
+     data-conflicts="{{ dashboard.conflicts }}"
+     data-duplicates="{{ dashboard.duplicates }}"
+     data-stale="{{ dashboard.stale }}"
+     data-score="{{ dashboard.score }}">
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}
+Knowledge Graph
+{% endblock %}
+
+{% block content %}
+
+<section class="graph-page">
+
+<div class="container">
+
+<h1>Enterprise Knowledge Graph</h1>
+
+<p>
+Visual representation of relationships between uploaded policies.
+</p>
+
+{% if graph_available %}
+
+<div class="graph-container">
+
+{{ graph_html|safe }}
+
+</div>
+
+{% else %}
+
+<div class="empty-state">
+
+<h2>No Knowledge Graph Available</h2>
+
+<p>
+
+Upload and analyze policy documents first.
+
+</p>
+
+<a href="/upload" class="btn-primary">
+
+Upload Policies
+
+</a>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</section>
+
+{% endblock %}

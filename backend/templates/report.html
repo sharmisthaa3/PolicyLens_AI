@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Reports
+
+{% endblock %}
+
+{% block content %}
+
+<section class="report-page">
+
+<div class="container">
+
+<div class="report-header fade">
+
+<h1>
+
+Policy Audit Report
+
+</h1>
+
+<p>
+
+Download AI-generated audit reports and review
+enterprise policy statistics.
+
+</p>
+
+</div>
+
+
+
+<div class="report-grid">
+
+<div class="report-card fade">
+
+<i class="fa-solid fa-folder-open report-icon"></i>
+
+<h2>
+
+Policies
+
+</h2>
+
+<h3>
+
+{{ dashboard.total }}
+
+</h3>
+
+</div>
+
+
+
+<div class="report-card fade">
+
+<i class="fa-solid fa-triangle-exclamation report-icon"></i>
+
+<h2>
+
+Conflicts
+
+</h2>
+
+<h3>
+
+{{ dashboard.conflicts }}
+
+</h3>
+
+</div>
+
+
+
+<div class="report-card fade">
+
+<i class="fa-solid fa-copy report-icon"></i>
+
+<h2>
+
+Duplicates
+
+</h2>
+
+<h3>
+
+{{ dashboard.duplicates }}
+
+</h3>
+
+</div>
+
+
+
+<div class="report-card fade">
+
+<i class="fa-solid fa-clock report-icon"></i>
+
+<h2>
+
+Stale Policies
+
+</h2>
+
+<h3>
+
+{{ dashboard.stale }}
+
+</h3>
+
+</div>
+
+
+
+<div class="report-card fade">
+
+<i class="fa-solid fa-shield-halved report-icon"></i>
+
+<h2>
+
+Compliance
+
+</h2>
+
+<h3>
+
+{{ dashboard.score }}%
+
+</h3>
+
+</div>
+
+</div>
+
+
+
+<div class="download-card fade">
+
+<h2>
+
+Download Report
+
+</h2>
+
+<p>
+
+Generate a professional PDF report containing
+all findings, recommendations and compliance
+analysis.
+
+</p>
+
+{% if pdf %}
+
+<a
+href="/download/{{ pdf }}"
+class="btn-primary">
+
+<i class="fa-solid fa-file-pdf"></i>
+
+Download PDF
+
+</a>
+
+{% else %}
+
+<button
+class="btn-primary"
+disabled>
+
+PDF Not Generated Yet
+
+</button>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}

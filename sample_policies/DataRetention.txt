@@ -1,0 +1,5 @@
+Sensitive data must be retained for five years.
+
+Personal data should be encrypted.
+
+SHA1 must not be used.

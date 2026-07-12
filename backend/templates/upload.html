@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Upload Policies
+
+{% endblock %}
+
+{% block content %}
+
+<section class="upload-page">
+
+<div class="container">
+
+<div class="upload-header fade">
+
+<h1>
+
+Upload Enterprise Policies
+
+</h1>
+
+<p>
+
+Upload one or more enterprise policy documents.
+PolicyLens AI will automatically analyze conflicts,
+duplicates, stale policies and compliance.
+
+</p>
+
+</div>
+
+<div class="upload-card fade">
+
+<form
+id="uploadForm"
+action="/analyze"
+method="POST"
+enctype="multipart/form-data">
+
+<div
+class="drop-zone"
+id="dropZone">
+
+<i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+
+<h2>
+
+Drag & Drop Files
+
+</h2>
+
+<p>
+
+or
+
+</p>
+
+<label
+for="files"
+class="btn-primary">
+
+Choose Files
+
+</label>
+
+<input
+type="file"
+id="files"
+name="files"
+multiple
+accept=".txt,.md"
+hidden>
+
+<p class="supported">
+
+Supported Formats
+
+<br>
+
+TXT • PDF • Markdown
+
+</p>
+
+</div>
+
+<ul
+id="selectedFiles"
+class="selected-files">
+
+</ul>
+
+<div class="upload-buttons">
+
+<button
+type="submit"
+class="btn-primary">
+
+<i class="fa-solid fa-magnifying-glass-chart"></i>
+
+Analyze Policies
+
+</button>
+
+<button
+type="reset"
+class="btn-secondary"
+id="resetButton">
+
+Reset
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<div
+id="loader"
+class="loader-container">
+
+<div class="loader-box">
+
+<div class="loader"></div>
+
+<h2>
+
+Analyzing Policies...
+
+</h2>
+
+<p>
+
+Please wait while AI extracts obligations,
+detects conflicts and generates reports.
+
+</p>
+
+</div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+
+const dropZone=document.getElementById("dropZone");
+
+const fileInput=document.getElementById("files");
+
+dropZone.addEventListener("click",()=>{
+
+fileInput.click();
+
+});
+
+dropZone.addEventListener("dragover",(e)=>{
+
+e.preventDefault();
+
+dropZone.classList.add("dragging");
+
+});
+
+dropZone.addEventListener("dragleave",()=>{
+
+dropZone.classList.remove("dragging");
+
+});
+
+dropZone.addEventListener("drop",(e)=>{
+
+e.preventDefault();
+
+dropZone.classList.remove("dragging");
+
+fileInput.files=e.dataTransfer.files;
+
+fileInput.dispatchEvent(new Event("change"));
+
+});
+
+document.getElementById("resetButton").onclick=()=>{
+
+document.getElementById("selectedFiles").innerHTML="";
+
+};
+
+</script>
+
+{% endblock %}
